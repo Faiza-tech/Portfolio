@@ -1,81 +1,169 @@
-#contactPage{
-    min-height: calc(100vh - 4rem);
-    width: 100vw;
-    max-width: 60rem;
-    margin: 6rem auto;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+
+
+#contactPage {
+  min-height: auto;
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 60px auto;
+  padding: 60px 25px;
+
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-   .intouch>h1{
-     text-align: center;
-     font-size: 3rem;
-   }
-   .intouch>p{
-     margin: 10px 0;
-     line-height: 1.8rem; /**see later**/
-     font-size: 18px; /*see later**/
-   }
-   .intouch>p>span>a{
-   color:#fff04d; /* #4caf50;*/
-  }
-
-  .contactPageTitle{
-    font-size: 2.8rem;
-    margin-bottom: 1rem;
-    margin-top: 2.8rem;
+.intouch {
+  width: 100%;
+  max-width: 750px;
 }
-.contactDesc{
-    padding: 1rem;
-    font-size: medium;
-    font-weight: 300;
- }
- .contactForm{
-     margin: 1rem;
-     display: flex;
-     flex-direction: column;
-     align-items: center;
-     justify-content: center;
-     width: 90vw;
-     max-width: 60rem;
- }
- .name, .email, .msg {
-     font-size: medium;
-     width: 100%;
-     max-width: 40rem;
-     margin: 0.5rem;
-     padding: .5rem 1rem;
-     color: white;
-     border: none;
-     border-radius: .5rem;
-     background: rgb(40,40,40);
- }
- .submitBtn{
-     background:  #f1eabd; /*  rgb(179, 220, 233);*/
-     border: none;
-     padding: .75rem 3.5rem;
-     border-radius: .5rem;
-     margin: 2rem;
-     font-size: 1rem;
-     font-weight: 500;
- }
 
- .name:hover, .email:hover, .msg:hover {
-  background: rgba(189, 187, 234, 0.1); /* Lighten the background color on hover */
- 
+.intouch > h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.intouch > p {
+  margin: 12px 0;
+  line-height: 1.8;
+  font-size: 16px;
+  color: #bdbdbd;
+}
+
+.intouch > p > span > a {
+  color: #ffd600;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.social a {
+  transition: .3s ease;
+}
+
+.social a:hover {
+  transform: translateY(-5px);
+}
+
+.contactPageTitle {
+  font-size: 2.4rem;
+  margin: 50px 0 15px;
+}
+
+.contactDesc {
+  padding: 10px;
+  font-size: 15px;
+  color: #bdbdbd;
+}
+
+.contactForm {
+  width: 100%;
+  max-width: 650px;
+  margin: 25px auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.name,
+.email,
+.msg {
+  width: 100%;
+  padding: 15px 18px;
+
+  color: #fff;
+  font-size: 15px;
+
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: #1a1a1a;
+
+  outline: none;
+}
+
+.name:focus,
+.email:focus,
+.msg:focus {
+  border-color: #ffd600;
+}
+
+.msg {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.submitBtn {
+  background: #ffd600;
+  color: #000;
+
+  border: none;
+  padding: 13px 45px;
+  border-radius: 30px;
+
+  margin-top: 15px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: .3s;
 }
 
 .submitBtn:hover {
-  background: rgb(179, 220, 233); /* #f1eabd; /* Change the background color of the button on hover */
-  color: black; /* Change the text color of the button on hover */
-  border: 5px solid transparent; /* Hide original border */
-  border-image: linear-gradient(to right, #ffff00, #0000ff); /* Gradient border on hover */
-  border-image-slice: 1; /* Ensure full border coverage */
-  border-radius: .5rem;
-  font-size: 1.1rem;
-  font-weight: 600;
+  background: #fff;
+  transform: translateY(-3px);
 }
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  #contactPage {
+    padding: 40px 20px;
+    margin: 35px auto;
+  }
+
+  .intouch > h1 {
+    font-size: 2rem;
+  }
+
+  .intouch > p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .contactPageTitle {
+    font-size: 2rem;
+    margin-top: 40px;
+  }
+
+  .contactDesc {
+    display: block;
+    line-height: 1.7;
+  }
+
+  .contactForm {
+    width: 100%;
+    margin: 20px 0;
+  }
+
+  .name,
+  .email,
+  .msg {
+    font-size: 14px;
+  }
+
+}
+
+
+
 

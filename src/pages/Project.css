@@ -1,4 +1,4 @@
-.projectsSection {
+/*.projectsSection {
   padding: 80px 20px;
   background: #0c0c0c;
   color: white;
@@ -28,12 +28,12 @@
 
 .underline {
   width: 350px;
-  /* 80px; */
+  /* 80px; *
   height: 4px;
   background: #4f46e5;
   margin: 10px auto;
 }
-
+*/
 --------------------------------
 /* ===========================
    PROJECT SECTION
@@ -80,8 +80,8 @@
    SWIPER
 =========================== */
 
-.mySwiper {
-  padding-bottom: 50px;
+.projectSwiper {
+  padding: 20px 0 55px;
 }
 
 /* little dots */
@@ -97,12 +97,96 @@
   background: #ffd600;
 }
 
-/* arrows */
+/* arrows *
 
 .swiper-button-next,
 .swiper-button-prev {
   color: #ffd600;
+}*/
+
+
+/* ===========================
+   PROJECT SLIDER WRAPPER
+=========================== */
+
+.projectSliderWrapper {
+  position: relative;
+  width: 100%;
+  padding: 0 55px;
 }
+
+/* ===========================
+   CUSTOM SWIPER ARROWS
+=========================== */
+
+.projectArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #ffd600;
+  color: #000;
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 18px;
+  cursor: pointer;
+
+  z-index: 20;
+  transition: .3s ease;
+}
+
+.projectPrev {
+  left: 0;
+}
+
+.projectNext {
+  right: 0;
+}
+
+.projectArrow:hover {
+  background: #fff;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.projectArrow.swiper-button-disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+/* Keep cards inside slider */
+
+.projectSwiper {
+  width: 100%;
+  padding: 20px 0 55px;
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width: 768px) {
+
+  .projectSliderWrapper {
+    padding: 0 35px;
+  }
+
+  .projectArrow {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+}
+
 
 /* ===========================
    CARD
@@ -114,6 +198,13 @@
   overflow: hidden;
   border: 1px solid #222;
   transition: .35s ease;
+
+   /* All cards same height */
+  height: 100%;
+
+  /* Make content stack properly */
+  display: flex;
+  flex-direction: column;
 }
 
 .projectCard:hover {
@@ -132,6 +223,8 @@
   height: 210px;
   overflow: hidden;
   cursor: pointer;
+
+   flex-shrink: 0;
 }
 
 .projectImg img {
@@ -148,7 +241,14 @@
 
 .projectContent {
   padding: 25px;
+
+    /* Makes content fill remaining card space */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
+
+/* Project Number */
 
 .projectNo {
   display: block;
@@ -156,18 +256,33 @@
   font-weight: 700;
   color: #ffd600;
   margin-bottom: 10px;
+
+   /* Same space for every number */
+  height: 48px;
 }
+
+/* Project Title */
 
 .projectContent h3 {
   font-size: 25px;
   margin-bottom: 10px;
+
+  /* Reserve same space even if title is shorter */
+  min-height: 60px;
+
+  display: flex;
+  align-items: center;
 }
 
+/* Short Description */
 .projectContent p {
   color: #bdbdbd;
   line-height: 1.6;
   font-size: 15px;
   margin-bottom: 18px;
+
+  /* Same space for all descriptions */
+  min-height: 72px;
 }
 
 /* ===========================
@@ -179,6 +294,10 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 22px;
+
+   /* Reserve same area for tags */
+  min-height: 38px;
+
 }
 
 .tags span {
@@ -197,6 +316,8 @@
   display: flex;
   gap: 15px;
 
+   /* Push buttons to bottom */
+  margin-top: auto;
 }
 
 .buttons a {
@@ -244,7 +365,7 @@
 .modalOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, .75);
+  background: rgba(0, 0, 0, .85); /*  rgba(0, 0, 0, .75);*/
   display: flex;
   justify-content: center;
   align-items: center;
@@ -257,24 +378,54 @@
   background: #111;
   border-radius: 20px;
   padding: 35px;
+
+   /* Modal will never be taller than the screen */
+  max-height: 85vh;
+   /* Scroll inside the modal */
+  overflow-y: auto;
+
+  position: relative;
 }
+/*For make desc popup scrollable */
+.projectModal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.projectModal::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 10px;
+}
+
+.projectModal::-webkit-scrollbar-thumb {
+  background: #ffd600;
+  border-radius: 10px;
+}
+
+
 
 .projectModal h2 {
   margin-bottom: 20px;
 }
 
-.projectModal p {
+/*.projectModal p {*/
+.projectDescription {
   color: #ccc;
   line-height: 1.8;
 }
 
 .closeBtn {
+  position: sticky;
+  top: 0;
   float: right;
+
   border: none;
-  background: none;
+  background: #111;
   color: #fff;
+
   font-size: 28px;
   cursor: pointer;
+
+  z-index: 10;
 }
 
 /* ===========================
@@ -293,6 +444,36 @@
 
   .projectContent h3 {
     font-size: 22px;
+  }
+
+
+    .modalOverlay {
+    align-items: center;
+    padding: 15px;
+  }
+
+  .projectModal {
+    width: 100%;
+    max-height: 85vh;
+    padding: 25px 20px;
+  }
+
+  .projectModal h2 {
+    font-size: 22px;
+    padding-right: 35px;
+  }
+
+  .projectModal p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .modalButtons {
+    flex-direction: column;
+  }
+
+   .projectSwiper {
+    padding: 15px 0 50px;
   }
 
 }
@@ -314,6 +495,7 @@
   opacity: 0;
   transition: opacity .35s ease;
 }
+
 
 .projectCard:hover .projectOverlay {
   opacity: 1;
@@ -381,3 +563,15 @@
   border-radius: 30px;
   font-size: 13px;
 }
+
+
+.swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.swiper-slide .projectCard {
+  width: 100%;
+}
+
+

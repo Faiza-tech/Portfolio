@@ -1,86 +1,146 @@
-.navbar{
-    background: rgb(30, 30, 30);
-    height: 4rem;
-    width: 100vw;
-   /* max-width: 75rem;*/
-    margin: 0 ;
-    padding: 1rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 3;
+.navbar {
+  background: #1e1e1e;
+  height: 4.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0 4%;
 
-}
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-.logo{
-    object-fit: cover;
-    height: 4rem;
-    width: 4rem;
-    border-radius: 40px;
-}
-.desktopMenuListItem{
-    margin: 1rem;
-    cursor: pointer;
-}
-.desktopMenuListItem:hover{
-    color: yellow;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid yellow;
-}
-.desktopMenuBtn{
-    background: white;
-    color: black;
-    border: none;
-    text-align: center;
-    padding: 10px 1rem;
-    border-radius: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-/* if class=active then*/
-.active{
-    color: yellow;
-    padding-bottom: 0.5rem;
-    border-bottom: 3px solid yellow;
+.logo {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border-radius: 50%;
 }
-.mobmenu{
-    width: 50px;
-    height: 1.8rem;
+
+.desktopMenu {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.desktopMenuListItem {
+  cursor: pointer;
+  color: #fff;
+  font-size: 15px;
+  transition: .3s ease;
+}
+
+.desktopMenuListItem:hover {
+  color: #ffd600;
+}
+
+.desktopMenuBtn {
+  background: #ffd600;
+  color: #000;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.desktopMenuBtn:hover {
+  background: #fff;
+}
+
+.active {
+  color: #ffd600;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #ffd600;
+}
+
+.mobmenu {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  display: none;
+  cursor: pointer;
+}
+
+.mobileMenuButton {
+  display: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.navMenu {
+  position: absolute;
+  top: 4.5rem;
+  right: 1rem;
+  z-index: 101;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 180px;
+  padding: 1rem;
+
+  background: #282828;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .4);
+}
+
+.listItem {
+  color: #fff;
+  padding: 12px;
+  margin: 4px 0;
+  background: #1e1e1e;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.listItem:hover {
+  color: #ffd600;
+}
+
+@media screen and (max-width: 850px) {
+
+  .desktopMenu {
+    gap: 1rem;
+  }
+
+  .desktopMenuListItem {
+    font-size: 14px;
+  }
+
+  .desktopMenuBtn {
+    padding: 9px 15px;
+  }
+}
+
+@media screen and (max-width: 720px) {
+
+  .mobmenu {
+    display: block;
+  }
+
+  .mobileMenuButton {
+    display: block;
+  }
+
+  .desktopMenu,
+  .desktopMenuBtn {
     display: none;
-    object-fit: cover;
+  }
+
+  .navbar {
+    padding: 0 20px;
+  }
 }
-.navMenu{
-    position: absolute;
-    top: 4rem;
-    right: 2rem;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    padding: 1.5rem;
-   /* height: fit-content;*/
-   height: 20rem;
-   justify-content: center;
-    min-width: 15rem;
-    background: rgb(40,40,40);
-    border-radius: 1rem;
-}
-.listItem{
-    color: white;
-    padding: .5rem 3rem;
-    margin: 0.5rem;
-    background: rgb(30, 30, 30);
-    text-align: center;
-}
-@media screen and (max-width:720px) {
-    .mobmenu{
-        display: flex;
-    }
-    .desktopMenu{
-        display: none;
-    }
-    .desktopMenuBtn{
-        display: none;
-    }
-    
-}
+
+
+
+

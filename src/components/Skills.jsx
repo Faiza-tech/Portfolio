@@ -1,6 +1,6 @@
+
 import { useState } from "react";
 import "./Skills.css";
-
 
 const skillsData = [
     {
@@ -16,7 +16,6 @@ const skillsData = [
             "Bootstrap"
         ]
     },
-
     {
         title: "Backend Development",
         skills: [
@@ -27,7 +26,6 @@ const skillsData = [
             "Prisma"
         ]
     },
-
     {
         title: "Database",
         skills: [
@@ -38,7 +36,6 @@ const skillsData = [
             "Data Modelling"
         ]
     },
-
     {
         title: "Tools & Cloud",
         skills: [
@@ -52,81 +49,48 @@ const skillsData = [
     }
 ];
 
-
 const Skills = () => {
-
     const [active, setActive] = useState(null);
 
-
     return (
-
         <div className="skills">
-
             <h3>Technical Skills</h3>
 
-
             <div className="accordion">
-
-
                 {skillsData.map((item, index) => (
+                    <div className="skill-item" key={item.title}>
 
-
-                    <div className="skill-item" key={index}>
-
-
-                        <div
+                        <button
+                            type="button"
                             className="skill-title"
-                            onClick={() => setActive(active === index ? null : index)}
+                            onClick={() =>
+                                setActive(active === index ? null : index)
+                            }
+                            aria-expanded={active === index}
                         >
-
-
                             <h4>{item.title}</h4>
 
-
-                            <span>
+                            <span aria-hidden="true">
                                 {active === index ? "−" : "+"}
                             </span>
-
-
-                        </div>
-
-
+                        </button>
 
                         {active === index && (
-
                             <div className="skill-content">
-
-
-                                {item.skills.map((skill, i) => (
-
-                                    <span key={i}>
+                                {item.skills.map((skill) => (
+                                    <span key={skill}>
                                         {skill}
                                     </span>
-
                                 ))}
-
-
                             </div>
-
                         )}
-
-
-
                     </div>
-
-
                 ))}
-
-
-
             </div>
-
         </div>
-
-
-    )
-
-}
-
+    );
+};
 
 export default Skills;
+
+

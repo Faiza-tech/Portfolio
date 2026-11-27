@@ -17,19 +17,118 @@ import Book from "../assets/Books.png";
 import Green from "../assets/reactGrenGrocers.png";
 import Dog from "../assets/dogOwner.png";
 import Recipe from "../assets/recipe.png";
-
+import HairOil from "../assets/HairOil.png";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const projects = [
 
   {
     id: 1,
+    title: "Nature's Nourish HairOil ",
+    image: HairOil,
+
+    live: "https://hairoil-frontend-r3vu.vercel.app/",
+    github: "https://github.com/Faiza-tech/hairoilFrontend",
+
+    shortDesc:
+      "A Full-Stack e-commerce application with payments, authentication, admin dashboard and product management.",
+
+    description: (
+      <>
+        A Full-stack e-commerce application built with React, Node.js, Express
+        and MongoDB.
+
+        <br /><br />
+
+        Users can create an account, log in, browse products, search and filter
+        items, manage their shopping cart, place orders and complete payments
+        securely through Stripe.
+
+        <br /><br />
+
+        The application includes user authentication, password reset functionality,
+        product management, Cloudinary image uploads, order management and email
+        notifications.
+
+        <br /><br />
+
+        I also built a secure administrator dashboard for managing products, orders,
+        users and inventory, with analytics and sales information.
+
+        <br /><br />
+
+        <strong>Key Technologies:</strong>
+
+        <br />
+
+        React.js, TypeScript, Vite, Node.js, Express, MongoDB, Mongoose, Stripe,
+        Cloudinary, JWT, REST APIs and Brevo.
+
+        <br /><br />
+
+        <strong>Try the Demo</strong>
+
+        <br /><br />
+
+        Payments are processed using Stripe Test Mode, so no real money is charged.
+
+        <br />
+
+        To test the checkout, you can use any valid email address.
+
+        <br /><br />
+
+        <strong>Stripe Test Card</strong>
+
+        <br />
+
+        Card Number: 4242 4242 4242 4242
+
+        <br />
+
+        Expiry: 12/34
+
+        <br />
+
+        CVC: 123
+
+        <br /><br />
+
+        <em>
+          Note: The live demo shows the customer-facing application. The
+          administrator dashboard is securely protected.
+        </em>
+
+
+      </>
+    ),
+
+
+    tags: [
+      "React.js",
+      "Node.js",
+      "MongoDB",
+      "Express",
+      "Brevo",
+      "Stripe",
+      "Cloudinary",
+      "JWT",
+      "Admin Dashboard",
+      "REST API"
+    ]
+
+  },
+
+
+  {
+    id: 2,
     title: "Welcome To Abroad",
     image: Abroad,
     live: "https://welcomeabroad.netlify.app/",
     github: "https://github.com/Faiza-tech/",
 
     shortDesc:
-      "A full-stack platform helping Pakistani expatriates access useful UK information.",
+      "A react platform helping Pakistani expatriates access useful UK information.",
 
     description:
       /* `A Full-Stack web application designed to assist Pakistani expatriates by providing essential information about living in the UK, including education, healthcare, and more.
@@ -49,7 +148,20 @@ const projects = [
         Users can explore different categories and access resources to ease their
         transition abroad.
         <br />
-        
+        <br />
+
+        <strong>Key features:</strong>
+        <br />
+        • Information organised into useful categories
+        <br />
+        • Easy access to UK-related resources
+        <br />
+        • Responsive user interface
+        <br />
+        • Full-stack architecture with API and database integration
+
+        <br /><br />
+
         <strong>
           Guest Login:
         </strong>
@@ -73,7 +185,8 @@ const projects = [
 
 
   {
-    id: 2,
+
+    id: 3,
     title: "Books Finder",
     image: Book,
     live: "https://bookfinding.netlify.app/",
@@ -85,9 +198,12 @@ const projects = [
     description:
       `A Front-end book-finding application built with React.
 
-Users can search for books and view detailed information including descriptions and relevant data fetched from an external API.
+       Users can search for books and view detailed information including descriptions and relevant data fetched from an external API.
+          
+       The application demonstrates API integration, reusable components and responsive UI design.`,
 
-The application demonstrates API integration, reusable components and responsive UI design.`,
+   
+
 
     tags: [
       "React.js",
@@ -99,7 +215,7 @@ The application demonstrates API integration, reusable components and responsive
 
 
   {
-    id: 3,
+    id: 4,
     title: "React Greengrocers",
     image: Green,
     live: "https://github.com/Faiza-tech/react-greengrocers",
@@ -123,7 +239,7 @@ The project includes dynamic state management where products are automatically u
 
 
   {
-    id: 4,
+    id: 5,
     title: "Dog Owner App",
     image: Dog,
     live: "https://github.com/Faiza-tech/js-dom-dog-owners",
@@ -148,7 +264,7 @@ Clicking on a dog dynamically updates the information displayed, creating an int
 
 
   {
-    id: 5,
+    id: 6,
     title: "Recipe App",
     image: Recipe,
     live: "https://github.com/Faiza-tech/Recipe",
@@ -203,100 +319,117 @@ const Project = () => {
 
         </div>
 
-        <Swiper
-          modules={[Navigation, Pagination]}
-          navigation
-          pagination={{ clickable: true }}
-          spaceBetween={30}
-          slidesPerView={3}
-          breakpoints={{
-            0: {
-              slidesPerView: 1,
-            },
-            700: {
-              slidesPerView: 2,
-            },
-            1000: {
-              slidesPerView: 3,
-            },
-          }}
-        >
 
-          {projects.map((project) => (
+        <div className="projectSliderWrapper">
 
-            <SwiperSlide key={project.id}>
+          {/* Left Arrow */}
+          <button className="projectArrow projectPrev">
+            <FaChevronLeft />
+          </button>
 
-              <div className="projectCard">
+          <Swiper
+            className="projectSwiper"
+            modules={[Navigation, Pagination]}
+            navigation={{
+              prevEl: ".projectPrev",
+              nextEl: ".projectNext",
+            }}
+            pagination={{ clickable: true }}
+            spaceBetween={30}
+            slidesPerView={3}
+            breakpoints={{
+              0: {
+                slidesPerView: 1,
+              },
+              700: {
+                slidesPerView: 2,
+              },
+              1000: {
+                slidesPerView: 3,
+              },
+            }}
+          >
 
-                {/* <div className="projectImg">
-                      <img src={project.image} alt={project.title} />
-                    </div>*/}
+            {projects.map((project) => (
 
-                <div className="projectImg" onClick={() => setSelectedProject(project)} >
+              <SwiperSlide key={project.id}>
 
-                  <img src={project.image} alt={project.title} />
+                <div className="projectCard">
 
-                  <div className="projectOverlay">
-                    <span className="viewBtn">
-                      View Details
-                    </span>
-                  </div>
+                  <div
+                    className="projectImg"
+                    onClick={() => setSelectedProject(project)}
+                  >
 
-                </div>
+                    <img src={project.image} alt={project.title} />
 
-
-                <div className="projectContent">
-
-                  <span className="projectNo">
-                    0{project.id}
-                  </span>
-
-                  <h3>{project.title}</h3>
-
-                  <p>{project.shortDesc}</p>
-
-                  <div className="tags">
-
-                    {project.tags.slice(0, 3).map((tag, index) => (
-
-                      <span key={index}>
-                        {tag}
+                    <div className="projectOverlay">
+                      <span className="viewBtn">
+                        View Details
                       </span>
-
-                    ))}
+                    </div>
 
                   </div>
 
-                  <div className="buttons">
+                  <div className="projectContent">
 
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <FaGithub />
-                    </a>
+                    <span className="projectNo">
+                      0{project.id}
+                    </span>
 
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <FaExternalLinkAlt />
-                    </a>
+                    <h3>{project.title}</h3>
+
+                    <p>{project.shortDesc}</p>
+
+                    <div className="tags">
+
+                      {project.tags.slice(0, 3).map((tag, index) => (
+                        <span key={index}>
+                          {tag}
+                        </span>
+                      ))}
+
+                    </div>
+
+                    <div className="buttons">
+
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <FaGithub />
+                      </a>
+
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <FaExternalLinkAlt />
+                      </a>
+
+                    </div>
 
                   </div>
 
                 </div>
 
-              </div>
+              </SwiperSlide>
 
-            </SwiperSlide>
+            ))}
 
-          ))}
+          </Swiper>
 
-        </Swiper>
+          {/* Right Arrow */}
+          <button className="projectArrow projectNext">
+            <FaChevronRight />
+          </button>
 
+        </div>
+
+
+      
 
         {/** Slider */}
         <div className="sliderDots">
@@ -336,9 +469,10 @@ const Project = () => {
               {selectedProject.title}
             </h2>
 
-            <p >
+
+            <div className="projectDescription">
               {selectedProject.description}
-            </p>
+            </div>
 
             <h4>
               Technologies

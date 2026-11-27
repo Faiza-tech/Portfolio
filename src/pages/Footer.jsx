@@ -5,7 +5,8 @@ const Footer = () => {
   return (
     <div>
       <footer className={styles.footer}>
-        copyright &#169; 2024 Faiza khan. All right reserved.
+        Copyright © {new Date().getFullYear()} Faiza Khan.
+        All rights reserved.
       </footer>
     </div>
   )

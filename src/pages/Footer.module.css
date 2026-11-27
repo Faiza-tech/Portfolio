@@ -1,11 +1,25 @@
-.footer{
-    width: 100vw;
-    height: 2.5rem;
-    background: rgb(40,40,40);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 300;
-    font-size: small;
-    
+
+
+.footer {
+  width: 100%;
+  min-height: 55px;
+
+  padding: 12px 20px;
+
+  background: #282828;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  font-weight: 400;
+  font-size: 13px;
+  color: #bdbdbd;
+}
+
+@media (max-width: 480px) {
+  .footer {
+    font-size: 12px;
+  }
 }
